@@ -886,6 +886,10 @@ views:
     cards:
       - type: entities
         state_color: true
+        entities:
+          - input_boolean.alert_on_camera_detection
+      - type: entities
+        state_color: true
         title: Kapu
         show_header_toggle: false
         entities:

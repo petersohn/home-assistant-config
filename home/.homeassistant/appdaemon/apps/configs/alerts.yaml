@@ -4,7 +4,9 @@ camera_detection_alert:
     dependencies:
         - locker
     expr: >
-        (v.input_select.presence_mode == "sleep")
+        (v.input_select.presence_mode == "sleep"
+        or (v.input_select.presence_mode == "away"
+        and v.input_boolean.alert_on_camera_detection))
         and
         ((ok.binary_sensor.kapu_person_detected and
         v.binary_sensor.kapu_person_detected)

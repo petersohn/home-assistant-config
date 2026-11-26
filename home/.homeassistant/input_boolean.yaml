@@ -20,6 +20,9 @@ desktop_player_pause:
 laptop_player_pause:
   name: Szünet laptop
   icon: mdi:pause-circle-outline
+alert_on_camera_detection:
+  name: Kamera mozgás riasztás
+  icon: mdi:account-alert
 
 furnace_temperature_maintenance:
   name: Furnace Temperature
