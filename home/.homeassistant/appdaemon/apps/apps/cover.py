@@ -29,6 +29,8 @@ class CoverController(hass.Hass):
     delay: datetime.timedelta | None = None
     reset_delay: datetime.timedelta = datetime.timedelta(seconds=5)
     reset_timer: str | None = None
+    reset_generation: int = 0
+    reset_stopped_short: bool = False
     force_reset_count: int = 0
     mode_switch: str | None = None
     mode: int = 0
@@ -133,23 +135,21 @@ class CoverController(hass.Hass):
         self._cancel_reset_timer_superseded()
         self._set_value(self.expected_value)
 
-    def _schedule_reset(self) -> None:
-        """Schedule a deferred reset, rescheduling any pending one.
-
-        Each subsequent state change pushes the reset out again, so a
-        flap storm only lets one reset run once changes settle down.
-        """
-        if self.reset_timer is not None:
-            self.cancel_timer(self.reset_timer)
+    def _schedule_reset(self, *, stopped_short: bool = False) -> None:
+        self._cancel_reset_timer()
+        self.reset_stopped_short = stopped_short
+        self.reset_generation += 1
         self.log(f"Deferring reset by {self.reset_delay}")
         self.reset_timer = self.run_in(
-            self._reset_timer, self.reset_delay.total_seconds()
+            self._reset_timer, self.reset_delay.total_seconds(),
+            generation=self.reset_generation,
         )
 
     def _cancel_reset_timer(self) -> None:
         if self.reset_timer is not None:
             self.cancel_timer(self.reset_timer)
             self.reset_timer = None
+            self.reset_stopped_short = False
 
     def _cancel_reset_timer_superseded(self) -> None:
         """Cancel a pending reset because a command supersedes it."""
@@ -157,9 +157,13 @@ class CoverController(hass.Hass):
             self.log("Cancelling pending reset as superseded")
             self._cancel_reset_timer()
 
-    def _reset_timer(self, _kwargs: dict[str, Any]) -> None:
+    def _reset_timer(self, kwargs: dict[str, Any]) -> None:
         with self.mutex.lock("reset_timer"):
+            if self.reset_timer is None or kwargs["generation"] != self.reset_generation:
+                return
+            stopped_short = self.reset_stopped_short
             self.reset_timer = None
+            self.reset_stopped_short = False
             if not self.is_available:
                 self.log("Reset timer fired, not available")
                 return
@@ -167,7 +171,12 @@ class CoverController(hass.Hass):
                 self.log("Reset timer fired, not in auto mode")
                 return
             self.log("Reset timer fired")
-            self._reset_value()
+            if stopped_short:
+                state = self.get_state(self.target, attribute="all")
+                if isinstance(state, dict):
+                    self._check_state(state, retry_due=True)
+            else:
+                self._reset_value()
 
     def _set_value_inner(self, value: ExpressionResult) -> None:
         self.log(f"Execute command: {value}")
@@ -276,7 +285,7 @@ class CoverController(hass.Hass):
             if new is not None:
                 self._check_state(new)
 
-    def _check_state(self, states: dict[str, Any]) -> None:
+    def _check_state(self, states: dict[str, Any], *, retry_due: bool = False) -> None:
         # self.log(f'--> {states}')
         state = states["state"]
         was_available = self.is_available
@@ -297,19 +306,23 @@ class CoverController(hass.Hass):
             self.log("State unknown, need to reset.")
             self._schedule_reset()
             return
-        elif self.reset_timer is not None:
+        elif self.reset_timer is not None and not self.reset_stopped_short:
             self._schedule_reset()
 
         if not self.is_available or self.mode != self.Mode.AUTO:
             self._reset_target()
             return
 
+        is_moving = state == "opening" or state == "closing"
+        if self.reset_stopped_short and is_moving:
+            if self.get_state(self.target) in ("opening", "closing"):
+                self._cancel_reset_timer()
+
         current_position = states["attributes"].get("current_position")
         if current_position is None:
             self.log("Cannot determine current position")
             return
 
-        is_moving = state == "opening" or state == "closing"
         if self.target_position is not None:
             position = int(current_position)
             # None or False
@@ -321,13 +334,19 @@ class CoverController(hass.Hass):
                 self.log("Arrived at target")
                 self.arrived_at_target = True
                 self.force_reset_count = 0
+                if self.reset_stopped_short:
+                    self._cancel_reset_timer()
                 self._set_mode(self.Mode.STABLE)
             elif self.arrived_at_target is None and is_moving:
                 self.log("Started moving")
                 self.arrived_at_target = False
             elif self.arrived_at_target is False and not is_moving:
-                self.log(f"Stopped at {position}, force resetting")
-                self._force_reset()
+                if retry_due:
+                    self.log(f"Still stopped at {position}, force resetting")
+                    self._force_reset()
+                elif self.reset_timer is None:
+                    self.log(f"Stopped at {position}, scheduling retry")
+                    self._schedule_reset(stopped_short=True)
         else:
             self.log("Position not yet set")
 
@@ -347,6 +366,8 @@ class CoverController(hass.Hass):
                     self.log("Back to auto, resetting value.")
                     self._reset_value()
                 else:
+                    if self.reset_stopped_short:
+                        self._cancel_reset_timer()
                     self._reset_target()
 
     def _reset_target(self) -> None:

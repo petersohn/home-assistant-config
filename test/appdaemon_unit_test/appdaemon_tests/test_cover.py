@@ -2,6 +2,8 @@ from __future__ import annotations
 from datetime import time, timedelta
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from appdaemon_unit_test.test_helpers.harness import Harness
 from appdaemon_unit_test.test_helpers.timing import Timing
 
@@ -274,10 +276,34 @@ def test_unknown_state_deferred_reset(harness: Harness) -> None:
     assert _command_count(harness) == 3
 
 
+@pytest.mark.parametrize("harness", [{"interval": timedelta(seconds=1)}], indirect=True)
+def test_short_stop_retries_after_delay_despite_state_updates(harness: Harness) -> None:
+    cover = _initialize(harness, mode_switch=mode_switch, settle_delay=1)
+    harness.advance_time(timedelta(seconds=2))
+    harness.call_on_app(cover, "set_blocked", True)
+    harness.set_state(input_entity, 50)
+    commands = _command_count(harness)
+
+    harness.advance_time(timedelta(seconds=2))
+    assert harness.get_state(position_entity, type="int") == 25
+    harness.set_state(cover_entity, "open", current_position=25, update=1)
+    harness.advance_time(timedelta(seconds=1))
+    harness.set_state(cover_entity, "open", current_position=25, update=2)
+    harness.advance_time(timedelta(seconds=2))
+    assert _command_count(harness) == commands
+    assert harness.get_state(mode_switch) == "auto"
+    harness.call_on_app(cover, "set_blocked", False)
+    harness.advance_time(timedelta(seconds=1))
+    assert _command_count(harness) == commands + 1
+    harness.advance_time(timedelta(seconds=1))
+    assert harness.get_state(position_entity, type="int") == 50
+    assert harness.get_state(mode_switch) == "stable"
+
+
 def test_blocked_cover_goes_stable(harness: Harness) -> None:
     _initialize(harness, blocked=True, mode_switch=mode_switch)
     harness.schedule_call_at(timedelta(seconds=10), "set_state", input_entity, 50)
-    harness.advance_time(timedelta(seconds=20))
+    harness.advance_time(timedelta(seconds=40))
     harness.clear_errors()
     final_count = _command_count(harness)
     assert harness.get_state(mode_switch) == "stable"
@@ -290,11 +316,11 @@ def test_blocked_cover_goes_stable(harness: Harness) -> None:
 def test_blocked_cover_recovers_on_new_target(harness: Harness) -> None:
     _initialize(harness, blocked=True, mode_switch=mode_switch)
     harness.schedule_call_at(timedelta(seconds=10), "set_state", input_entity, 50)
-    harness.advance_time(timedelta(seconds=20))
+    harness.advance_time(timedelta(seconds=40))
     harness.clear_errors()
     assert harness.get_state(mode_switch) == "stable"
-    harness.schedule_call_at(timedelta(seconds=30), "set_state", input_entity, 75)
-    harness.advance_time(timedelta(seconds=20))
+    harness.schedule_call_at(timedelta(seconds=50), "set_state", input_entity, 75)
+    harness.advance_time(timedelta(seconds=40))
     harness.clear_errors()
     assert harness.get_state(mode_switch) == "stable"
     final_count = _command_count(harness)
@@ -314,7 +340,7 @@ def test_arrived_resets_counter(harness: Harness) -> None:
     assert harness.get_state(mode_switch) == "auto"
     assert harness.get_state(position_entity, type="int") == 12
     harness.call_on_app(cover, "set_blocked", False)
-    harness.advance_time(timedelta(seconds=10))
+    harness.advance_time(timedelta(seconds=20))
     assert harness.get_state(position_entity, type="int") == 25
     assert harness.get_state(mode_switch) == "stable"
     harness.call_on_app(cover, "set_blocked", True)
@@ -325,11 +351,11 @@ def test_arrived_resets_counter(harness: Harness) -> None:
     harness.advance_time(timedelta(seconds=10))
     assert harness.get_state(position_entity, type="int") == 52
     harness.schedule_call_at(
-        timedelta(seconds=45), "select_option", mode_switch, "auto",
+        timedelta(seconds=55), "select_option", mode_switch, "auto",
     )
     harness.advance_time(timedelta(seconds=10))
     harness.clear_errors()
-    harness.advance_time(timedelta(seconds=30))
+    harness.advance_time(timedelta(seconds=60))
     harness.clear_errors()
     assert harness.get_state(position_entity, type="int") == 28
     assert harness.get_state(mode_switch) == "stable"
@@ -345,11 +371,10 @@ def test_expression_change_mid_sequence_resets_counter(harness: Harness) -> None
     harness.advance_time(timedelta(seconds=10))
     assert harness.get_state(mode_switch) == "auto"
     assert harness.get_state(position_entity, type="int") == 12
-    harness.schedule_call_at(timedelta(seconds=21), "set_state", input_entity, 75)
-    harness.advance_time(timedelta(seconds=10))
-    harness.clear_errors()
-    assert harness.get_state(mode_switch) == "auto"
     harness.advance_time(timedelta(seconds=30))
+    harness.set_state(input_entity, 75)
+    assert harness.get_state(mode_switch) == "auto"
+    harness.advance_time(timedelta(seconds=60))
     harness.clear_errors()
     assert harness.get_state(position_entity, type="int") == 67
     assert harness.get_state(mode_switch) == "stable"
