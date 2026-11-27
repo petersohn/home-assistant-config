@@ -1909,7 +1909,7 @@ views:
           - sensor.time
       - type: button
         name: Restart Docker
-        icon: mdi:power-cycle
+        icon: mdi:restart
         action_name: Restart
         tap_action:
           action: call-service
