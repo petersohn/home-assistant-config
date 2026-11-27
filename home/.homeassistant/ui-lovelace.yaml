@@ -1885,6 +1885,15 @@ views:
           - sensor.apc_input_voltage
           - sensor.apc_battery_charge
           - sensor.apc_load
+          - type: button
+            name: Restart UPS
+            icon: mdi:battery-sync
+            action_name: Restart
+            tap_action:
+              action: call-service
+              service: notify.restart_upsd
+              service_data:
+                message: a
         title: UPS
         show_header_toggle: false
       - type: entities
