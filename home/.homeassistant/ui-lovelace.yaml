@@ -1886,7 +1886,7 @@ views:
           - sensor.apc_battery_charge
           - sensor.apc_load
           - type: button
-            name: Restart UPS
+            name: Restart upsd
             icon: mdi:battery-sync
             action_name: Restart
             tap_action:
@@ -1907,6 +1907,15 @@ views:
         entities:
           - sensor.date
           - sensor.time
+      - type: button
+        name: Restart Docker
+        icon: mdi:power-cycle
+        action_name: Restart
+        tap_action:
+          action: call-service
+          service: notify.restart_docker
+          service_data:
+            message: a
     icon: 'mdi:wrench'
 
   - title: AppDaemon

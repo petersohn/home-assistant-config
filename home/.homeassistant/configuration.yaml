@@ -115,6 +115,9 @@ command_line:
   - notify:
       name: restart_upsd
       command: !secret restart_upsd_command
+  - notify:
+      name: restart_docker
+      command: !secret restart_docker_command
 
 sensor:
   - platform: time_date
