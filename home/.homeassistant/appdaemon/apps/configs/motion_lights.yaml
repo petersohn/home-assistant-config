@@ -17,7 +17,6 @@ motion_sensor_garage_average:
         hours: 1
     aggregator: mean
     attributes:
-        friendly_name: "Garázs"
         icon: mdi:percent
 
 
@@ -52,7 +51,6 @@ motion_sensor_garage2_average:
         hours: 1
     aggregator: mean
     attributes:
-        friendly_name: "Garázs 2"
         icon: mdi:percent
 
 
@@ -75,7 +73,6 @@ motion_sensor_well_average:
         hours: 1
     aggregator: mean
     attributes:
-        friendly_name: "Kút"
         icon: mdi:percent
 
 

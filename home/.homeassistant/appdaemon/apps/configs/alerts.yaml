@@ -28,7 +28,6 @@ camera_detection_alert:
         )
     target: binary_sensor.camera_detection_alert
     attributes:
-        friendly_name: "Kamera riasztás"
         icon: mdi:alarm-bell
 
 
@@ -41,7 +40,29 @@ availability_alerts:
       not v['input_boolean.' + name + '_maintenance'] and
       (not ok['binary_sensor.' + name + '_available'] or
       not v['binary_sensor.' + name + '_available'])
-    text_expr: a['binary_sensor.' + name + '_available'].friendly_name
+    text_expr: &availability_alert_text >-
+      {
+      'driveway': 'Driveway',
+      'driveway2': 'Driveway 2',
+      'living_room_temperature': 'Living Room Temperature',
+      'bedroom_temperature': 'Bedroom Temperature',
+      'dishwasher_sensor': 'Dishwasher Sensor',
+      'gate_reflector': 'Gate Reflector',
+      'attic_lower': 'Attic Lower',
+      'garage_controller': 'Garage Controller',
+      'furnace_temperature': 'Furnace Temperature',
+      'well_controller': 'Well Controller',
+      'main_controller': 'Main Controller',
+      'main_controller2': 'Main Controller 2',
+      'cellar_controller': 'Cellar Controller',
+      'dining_room_window': 'Dining Room Window Back',
+      'dining_room_window_2': 'Dining Room Window Front',
+      'living_room_window': 'Living Room Window',
+      'balcony_controller': 'Balcony Controller',
+      'storage_window_1': 'Storage 1',
+      'storage_window_2': 'Storage 2',
+      'gate_controller': 'Gate Controller',
+      }[name]
     timeout:
         hours: 1
     dependencies:
@@ -65,7 +86,7 @@ availability_alerts_critical:
       not v['input_boolean.' + name + '_maintenance'] and
       (not ok['binary_sensor.' + name + '_available'] or
       not v['binary_sensor.' + name + '_available'])
-    text_expr: a['binary_sensor.' + name + '_available'].friendly_name
+    text_expr: *availability_alert_text
     timeout:
         minutes: 5
     dependencies:
@@ -90,7 +111,20 @@ window_alerts:
     class: AlertAggregator
     target: binary_sensor.window_alert
     trigger_expr: v[name] and v.input_select.presence_mode == 'away'
-    text_expr: a[name].friendly_name
+    text_expr: &window_alert_text >-
+      {
+      'binary_sensor.window_bedroom': 'Ablak hálószoba',
+      'binary_sensor.window_living_room': 'Ablak nappali',
+      'binary_sensor.window_entrance': 'Ablak étkező hátsó',
+      'binary_sensor.window_dining_room_2': 'Ablak étkező első',
+      'binary_sensor.window_storage_1': 'Ablak kamra 1',
+      'binary_sensor.window_storage_2': 'Ablak kamra 2',
+      'binary_sensor.door_main_entrance': 'Bejárati ajtó',
+      'binary_sensor.door_attic_hatch': 'Padlás feljáró',
+      'binary_sensor.door_furnace_room': 'Kazánház ajtó',
+      'binary_sensor.door_storage': 'Kamra ajtó',
+      'binary_sensor.door_cellar': 'Pince ajtó',
+      }[name]
     dependencies:
         - locker
     sources:
@@ -112,7 +146,7 @@ window_alerts_sleep:
     class: AlertAggregator
     target: binary_sensor.window_alert_sleep
     trigger_expr: v[name] and v.input_select.presence_mode == 'sleep'
-    text_expr: a[name].friendly_name
+    text_expr: *window_alert_text
     dependencies:
         - locker
     sources:
@@ -192,11 +226,10 @@ air_quality_alert:
       ok.sensor.pm10_outside and
       v[name] and
       v.sensor.pm10_outside > 50
-    text_expr: a[name].friendly_name
+    text_expr: *window_alert_text
     dependencies:
         - locker
     sources:
         - binary_sensor.window_bedroom
         - binary_sensor.window_living_room
         - binary_sensor.window_entrance
-

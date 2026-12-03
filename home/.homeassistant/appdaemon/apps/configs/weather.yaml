@@ -20,7 +20,6 @@ rain_last_day:
     aggregator: sum
     attributes:
         unit_of_measurement: "mm"
-        friendly_name: "Eső 12 óra"
         icon: mdi:weather-rainy
 
 
@@ -37,7 +36,6 @@ rain_last_hour:
     aggregator: sum
     attributes:
         unit_of_measurement: "mm"
-        friendly_name: "Eső 1 óra"
         icon: mdi:weather-rainy
 
 
@@ -55,7 +53,6 @@ rain_decaying:
     aggregator: decay_sum
     attributes:
         unit_of_measurement: "mm"
-        friendly_name: "Eső amortizált"
         icon: mdi:weather-rainy
 
 
@@ -81,6 +78,5 @@ maximum_temperature_last_day:
     aggregator: max
     attributes:
         unit_of_measurement: "°C"
-        friendly_name: "Maximum hőmérséklet 1 nap"
         icon: mdi:thermometer-high
 

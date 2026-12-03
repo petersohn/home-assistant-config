@@ -86,12 +86,15 @@ views:
         cards:
           - type: sensor
             entity: sensor.temperature_living_room_upper
+            name: "Nappali hőmérséklet fent"
             graph: line
           - type: sensor
             entity: sensor.temperature_bedroom_upper
+            name: "Hálószoba hőmérséklet fent"
             graph: line
           - type: sensor
             entity: sensor.temperature_outside
+            name: "Kinti hőmérséklet"
             graph: line
       - type: vertical-stack
         title: Klíma
@@ -189,10 +192,12 @@ views:
         cards:
           - type: button
             entity: switch.desktop_player
+            name: "Zene lejátszás"
           - type: button
             entity: input_boolean.desktop_player_pause
           - type: button
             entity: switch.laptop_player
+            name: "Zene lejátszás laptop"
           - type: button
             entity: input_boolean.laptop_player_pause
   - path: overview
@@ -249,6 +254,7 @@ views:
         badges:
           - type: entity
             entity: cover.gate
+            name: "Kapu"
             tap_action:
               action: more-info
           - type: button
@@ -295,16 +301,19 @@ views:
             badges:
               - type: entity
                 entity: sensor.temperature_living_room_upper
+                name: "Nappali hőmérséklet fent"
                 icon: mdi:sofa
                 tap_action:
                   action: more-info
               - type: entity
                 entity: sensor.temperature_bedroom_upper
+                name: "Hálószoba hőmérséklet fent"
                 icon: mdi:bed
                 tap_action:
                   action: more-info
               - type: entity
                 entity: sensor.temperature_kitchen
+                name: "Konyha hőmérséklet"
                 icon: mdi:pot-steam
                 tap_action:
                   action: more-info
@@ -317,6 +326,7 @@ views:
             badges:
               - type: entity
                 entity: sensor.temperature_outside
+                name: "Kinti hőmérséklet"
                 icon: mdi:water-well
                 tap_action:
                   action: more-info
@@ -463,6 +473,7 @@ views:
                   action: more-info
               - type: entity
                 entity: climate.daikin_living_room
+                name: "Klíma nappali"
                 color: state
                 icon: mdi:sofa
                 state_content:
@@ -472,6 +483,7 @@ views:
                   action: more-info
               - type: entity
                 entity: climate.daikin_bedroom
+                name: "Klíma hálószoba"
                 color: state
                 icon: mdi:bed
                 state_content:
@@ -487,6 +499,7 @@ views:
             badges:
               - type: entity
                 entity: switch.desktop_player
+                name: "Zene lejátszás"
                 color: state
                 tap_action:
                   action: toggle
@@ -505,6 +518,7 @@ views:
             badges:
               - type: entity
                 entity: switch.laptop_player
+                name: "Zene lejátszás laptop"
                 color: state
                 tap_action:
                   action: toggle
@@ -523,30 +537,35 @@ views:
         badges:
           - type: entity
             entity: binary_sensor.door_main_entrance
+            name: "Bejárati ajtó"
             icon: mdi:door
             color: state
             tap_action:
               action: more-info
           - type: entity
             entity: binary_sensor.door_storage
+            name: "Kamra ajtó"
             icon: mdi:package
             color: state
             tap_action:
               action: more-info
           - type: entity
             entity: binary_sensor.door_cellar
+            name: "Pince ajtó"
             icon: mdi:tools
             color: state
             tap_action:
               action: more-info
           - type: entity
             entity: binary_sensor.door_furnace_room
+            name: "Kazánház ajtó"
             icon: mdi:water-boiler
             color: state
             tap_action:
               action: more-info
           - type: entity
             entity: binary_sensor.door_attic_hatch
+            name: "Padlás feljáró"
             icon: mdi:ladder
             color: state
             tap_action:
@@ -557,24 +576,28 @@ views:
         badges:
           - type: entity
             entity: binary_sensor.window_living_room
+            name: "Ablak nappali"
             icon: mdi:sofa
             color: state
             tap_action:
               action: more-info
           - type: entity
             entity: binary_sensor.window_bedroom
+            name: "Ablak hálószoba"
             icon: mdi:bed
             color: state
             tap_action:
               action: more-info
           - type: entity
             entity: binary_sensor.window_entrance
+            name: "Ablak étkező hátsó"
             icon: mdi:table-chair
             color: state
             tap_action:
               action: more-info
           - type: entity
             entity: binary_sensor.window_dining_room_2
+            name: "Ablak étkező első"
             icon: mdi:table-chair
             color: state
             tap_action:
@@ -585,12 +608,14 @@ views:
         badges:
           - type: entity
             entity: binary_sensor.window_storage_1
+            name: "Ablak kamra 1"
             icon: mdi:package
             color: state
             tap_action:
               action: more-info
           - type: entity
             entity: binary_sensor.window_storage_2
+            name: "Ablak kamra 2"
             icon: mdi:package
             color: state
             tap_action:
@@ -656,16 +681,19 @@ views:
         badges:
           - type: entity
             entity: binary_sensor.network_available
+            name: "Network"
             color: state
             tap_action:
               action: more-info
           - type: entity
             entity: binary_sensor.internet_available
+            name: "Internet"
             color: state
             tap_action:
               action: more-info
           - type: entity
             entity: binary_sensor.tresorit_running
+            name: "Tresorit"
             color: state
             tap_action:
               action: more-info
@@ -676,38 +704,55 @@ views:
       - type: entities
         state_color: true
         entities:
-          - binary_sensor.door_cellar
-          - binary_sensor.door_attic_hatch
-          - binary_sensor.door_furnace_room
-          - binary_sensor.door_main_entrance
-          - binary_sensor.door_storage
-          - binary_sensor.window_entrance
-          - binary_sensor.window_dining_room_2
-          - binary_sensor.window_bedroom
-          - binary_sensor.window_living_room
-          - binary_sensor.window_storage_1
-          - binary_sensor.window_storage_2
+          - entity: binary_sensor.door_cellar
+            name: "Pince ajtó"
+          - entity: binary_sensor.door_attic_hatch
+            name: "Padlás feljáró"
+          - entity: binary_sensor.door_furnace_room
+            name: "Kazánház ajtó"
+          - entity: binary_sensor.door_main_entrance
+            name: "Bejárati ajtó"
+          - entity: binary_sensor.door_storage
+            name: "Kamra ajtó"
+          - entity: binary_sensor.window_entrance
+            name: "Ablak étkező hátsó"
+          - entity: binary_sensor.window_dining_room_2
+            name: "Ablak étkező első"
+          - entity: binary_sensor.window_bedroom
+            name: "Ablak hálószoba"
+          - entity: binary_sensor.window_living_room
+            name: "Ablak nappali"
+          - entity: binary_sensor.window_storage_1
+            name: "Ablak kamra 1"
+          - entity: binary_sensor.window_storage_2
+            name: "Ablak kamra 2"
           - alert.window_open
           - alert.window_open_sleep
         title: Ajtók
         show_header_toggle: false
       - type: entities
         entities:
-          - cover.dining_room
+          - entity: cover.dining_room
+            name: "Étkező hátsó"
           - input_select.dining_room_window_blind_1
-          - cover.dining_room_2
+          - entity: cover.dining_room_2
+            name: "Étkező első"
           - input_select.dining_room_window_blind_2
-          - cover.living_room
+          - entity: cover.living_room
+            name: "Nappali"
           - input_select.living_room_window_blind
-          - cover.storage_1
+          - entity: cover.storage_1
+            name: "Kamra 1"
           - input_select.storage_window_blind_1
-          - cover.storage_2
+          - entity: cover.storage_2
+            name: "Kamra 2"
           - input_select.storage_window_blind_2
         title: Redőny
         state_color: true
       - type: entities
         entities:
-          - cover.gate
+          - entity: cover.gate
+            name: "Kapu"
   - path: temperature-inside
     title: 'Benti hőmérséklet'
     icon: 'mdi:home-thermometer'
@@ -721,9 +766,12 @@ views:
             - input_number.heater_temperature
             - input_number.cooler_temperature
             - input_boolean.wood_heating
-            - climate.heater
-            - climate.daikin_living_room
-            - climate.daikin_bedroom
+            - entity: climate.heater
+              name: "Gázfűtés"
+            - entity: climate.daikin_living_room
+              name: "Klíma nappali"
+            - entity: climate.daikin_bedroom
+              name: "Klíma hálószoba"
             - input_select.climate_mode
             - entity: binary_sensor.living_room_climate_silence
               name: Klíma nappali csendes
@@ -749,20 +797,25 @@ views:
             cards:
               - type: sensor
                 entity: sensor.daikin_bedroom_inside_temperature
+                name: "Hálószoba hőmérséklet 2"
                 graph: line
               - type: sensor
                 entity: sensor.temperature_bedroom_upper
+                name: "Hálószoba hőmérséklet fent"
                 graph: line
               - type: sensor
                 entity: sensor.humidity_bedroom_upper
+                name: "Hálószoba páratartalom fent"
                 graph: line
           - type: horizontal-stack
             cards:
               - type: sensor
                 entity: sensor.temperature_bedroom_lower
+                name: "Hálószoba hőmérséklet lent"
                 graph: line
               - type: sensor
                 entity: sensor.humidity_bedroom_lower
+                name: "Hálószoba páratartalom lent"
                 graph: line
       - type: vertical-stack
         cards:
@@ -770,20 +823,25 @@ views:
             cards:
               - type: sensor
                 entity: sensor.daikin_living_room_inside_temperature
+                name: "Nappali hőmérséklet 2"
                 graph: line
               - type: sensor
                 entity: sensor.temperature_living_room_upper
+                name: "Nappali hőmérséklet fent"
                 graph: line
               - type: sensor
                 entity: sensor.humidity_living_room_upper
+                name: "Nappali páratartalom fent"
                 graph: line
           - type: horizontal-stack
             cards:
               - type: sensor
                 entity: sensor.temperature_living_room_lower
+                name: "Nappali hőmérséklet lent"
                 graph: line
               - type: sensor
                 entity: sensor.humidity_living_room_lower
+                name: "Nappali páratartalom lent"
                 graph: line
       - type: vertical-stack
         cards:
@@ -791,9 +849,11 @@ views:
             cards:
               - type: sensor
                 entity: sensor.temperature_kitchen
+                name: "Konyha hőmérséklet"
                 graph: line
               - type: sensor
                 entity: sensor.humidity_kitchen
+                name: "Konyha páratartalom"
                 graph: line
   - path: weather
     title: Időjárás
@@ -806,17 +866,24 @@ views:
         show_header_toggle: false
       - type: glance
         entities:
-          - sensor.rain_last_day
-          - sensor.rain_decaying
-          - sensor.maximum_temperature_last_day
+          - entity: sensor.rain_last_day
+            name: "Eső 12 óra"
+          - entity: sensor.rain_decaying
+            name: "Eső amortizált"
+          - entity: sensor.maximum_temperature_last_day
+            name: "Maximum hőmérséklet 1 nap"
       - type: glance
         entities:
-          - sensor.wind_strength
-          - sensor.wind_direction
-          - sensor.wind_direction_average
+          - entity: sensor.wind_strength
+            name: "Szélsebesség"
+          - entity: sensor.wind_direction
+            name: "Szélirány"
+          - entity: sensor.wind_direction_average
+            name: "Szélirány"
         show_header_toggle: false
       - type: sensor
         entity: sensor.light_sunlight
+        name: "Fény napfény"
         graph: line
       - type: vertical-stack
         cards:
@@ -824,12 +891,15 @@ views:
             cards:
               - type: sensor
                 entity: sensor.temperature_outside
+                name: "Kinti hőmérséklet"
                 graph: line
               - type: sensor
                 entity: sensor.daikin_bedroom_outside_temperature
+                name: "Kinti hőmérséklet ház mögött"
                 graph: line
               - type: sensor
                 entity: sensor.daikin_living_room_outside_temperature
+                name: "Kinti hőmérséklet ház előtt"
                 graph: line
               # - type: sensor
               #   entity: sensor.humidity_outside
@@ -838,9 +908,11 @@ views:
             cards:
               - type: sensor
                 entity: sensor.temperature_outside2
+                name: "Kinti hőmérséklet 2"
                 graph: line
               - type: sensor
                 entity: sensor.humidity_outside2
+                name: "Kinti páratartalom 2"
                 graph: line
       - type: vertical-stack
         cards:
@@ -848,36 +920,45 @@ views:
             cards:
               - type: sensor
                 entity: sensor.temperature_cellar
+                name: "Pince hőmérséklet"
                 graph: line
               - type: sensor
                 entity: sensor.humidity_cellar
+                name: "Pince páratartalom"
                 graph: line
           - type: horizontal-stack
             cards:
               - type: sensor
                 entity: sensor.temperature_attic
+                name: "Padlás hőmérséklet"
                 graph: line
               - type: sensor
                 entity: sensor.humidity_attic
+                name: "Padlás páratartalom"
                 graph: line
           - type: horizontal-stack
             cards:
               - type: sensor
                 entity: sensor.temperature_furnace_room
+                name: "Kazánház hőmérséklet"
                 graph: line
               - type: sensor
                 entity: sensor.humidity_furnace_room
+                name: "Kazánház páratartalom"
                 graph: line
       - type: horizontal-stack
         cards:
           - type: sensor
             entity: sensor.pm1_outside
+            name: "PM1 kint"
             graph: line
           - type: sensor
             entity: sensor.pm2_5_outside
+            name: "PM2.5 kint"
             graph: line
           - type: sensor
             entity: sensor.pm10_outside
+            name: "PM10 kint"
             graph: line
     icon: 'mdi:weather-pouring'
   - path: camera
@@ -938,7 +1019,8 @@ views:
         title: Riasztás
         show_header_toggle: false
         entities:
-          - binary_sensor.camera_detection_alert
+          - entity: binary_sensor.camera_detection_alert
+            name: "Kamera riasztás"
           - alert.camera_detection
   - path: garden
     title: 'Kert'
@@ -946,6 +1028,7 @@ views:
     cards:
       - type: button
         entity: switch.well
+        name: "Kút"
         state_color: true
         double_tap_action:
           action: more-info
@@ -975,11 +1058,13 @@ views:
               action: more-info
       - type: sensor
         entity: sensor.temperature_outside
+        name: "Kinti hőmérséklet"
         graph: line
       - type: horizontal-stack
         cards:
           - type: button
             entity: switch.auto_sprinkler1
+            name: "Auto locsoló 1"
             state_color: true
             tap_action:
               action: call-service
@@ -997,6 +1082,7 @@ views:
               action: more-info
           - type: button
             entity: switch.auto_sprinkler2
+            name: "Auto locsoló 2"
             state_color: true
             tap_action:
               action: call-service
@@ -1014,6 +1100,7 @@ views:
               action: more-info
           - type: button
             entity: switch.auto_sprinkler3
+            name: "Auto locsoló 3"
             state_color: true
             tap_action:
               action: call-service
@@ -1031,6 +1118,7 @@ views:
               action: more-info
           - type: button
             entity: switch.auto_sprinkler_cellar
+            name: "Auto locsoló pince"
             state_color: true
             tap_action:
               action: call-service
@@ -1048,6 +1136,7 @@ views:
               action: more-info
           - type: button
             entity: switch.balcony_sprinkler
+            name: "Terasz locsoló"
             state_color: true
             tap_action:
               action: call-service
@@ -1074,11 +1163,16 @@ views:
         show_header_toggle: false
       - type: entities
         entities:
-          - sensor.maximum_temperature_last_day
-          - sensor.rain_last_day
-          - sensor.rain_decaying
-          - sensor.sprinkler_run_time
-          - sensor.sprinkler_run_time_2
+          - entity: sensor.maximum_temperature_last_day
+            name: "Maximum hőmérséklet 1 nap"
+          - entity: sensor.rain_last_day
+            name: "Eső 12 óra"
+          - entity: sensor.rain_decaying
+            name: "Eső amortizált"
+          - entity: sensor.sprinkler_run_time
+            name: "Locsolás idő"
+          - entity: sensor.sprinkler_run_time_2
+            name: "Locsolás idő 2"
         show_header_toggle: false
   - path: lights
     title: 'Világítás'
@@ -1088,11 +1182,13 @@ views:
         cards:
           - type: button
             entity: switch.light_attic_downstairs
+            name: "Padlás lent"
             state_color: true
             double_tap_action:
               action: more-info
           - type: button
             entity: switch.light_attic_upstairs
+            name: "Padlás fent"
             state_color: true
             double_tap_action:
               action: more-info
@@ -1100,6 +1196,7 @@ views:
         cards:
           - type: button
             entity: switch.light_gate_reflector
+            name: "Kapu reflektor"
             state_color: true
             tap_action:
               action: call-service
@@ -1117,6 +1214,7 @@ views:
               action: more-info
           - type: button
             entity: switch.light_driveway
+            name: "Bejáró"
             state_color: true
             tap_action:
               action: call-service
@@ -1134,6 +1232,7 @@ views:
               action: more-info
           - type: button
             entity: switch.light_well
+            name: "Kút"
             state_color: true
             tap_action:
               action: call-service
@@ -1153,6 +1252,7 @@ views:
         cards:
           - type: button
             entity: switch.light_garage
+            name: "Garázs"
             state_color: true
             tap_action:
               action: call-service
@@ -1172,6 +1272,7 @@ views:
         cards:
           - type: button
             entity: switch.light_christmas_front
+            name: "Karácsonyi világítás eresz alatt"
             state_color: true
             tap_action:
               action: call-service
@@ -1189,6 +1290,7 @@ views:
               action: more-info
           - type: button
             entity: switch.light_christmas_tree
+            name: "Karácsonyi világítás fenyőfa"
             state_color: true
             tap_action:
               action: call-service
@@ -1206,6 +1308,7 @@ views:
               action: more-info
           - type: button
             entity: switch.light_christmas_balcony
+            name: "Karácsonyi világítás terasz"
             state_color: true
             tap_action:
               action: call-service
@@ -1227,6 +1330,7 @@ views:
             cards:
               - type: button
                 entity: switch.light_outside_0
+                name: "Körvilágítás 0"
                 state_color: true
                 tap_action:
                   action: call-service
@@ -1244,6 +1348,7 @@ views:
                   action: more-info
               - type: button
                 entity: switch.light_outside_1
+                name: "Körvilágítás 1"
                 state_color: true
                 tap_action:
                   action: call-service
@@ -1261,6 +1366,7 @@ views:
                   action: more-info
               - type: button
                 entity: switch.light_outside_2
+                name: "Körvilágítás 2"
                 state_color: true
                 tap_action:
                   action: call-service
@@ -1278,6 +1384,7 @@ views:
                   action: more-info
               - type: button
                 entity: switch.light_outside_3
+                name: "Körvilágítás 3"
                 state_color: true
                 tap_action:
                   action: call-service
@@ -1297,6 +1404,7 @@ views:
             cards:
               - type: button
                 entity: switch.light_outside_4
+                name: "Körvilágítás 4"
                 state_color: true
                 tap_action:
                   action: call-service
@@ -1314,6 +1422,7 @@ views:
                   action: more-info
               - type: button
                 entity: switch.light_outside_5
+                name: "Körvilágítás 5"
                 state_color: true
                 tap_action:
                   action: call-service
@@ -1331,6 +1440,7 @@ views:
                   action: more-info
               - type: button
                 entity: switch.light_outside_6
+                name: "Körvilágítás 6"
                 state_color: true
                 tap_action:
                   action: call-service
@@ -1370,7 +1480,8 @@ views:
       - type: entities
         state_color: true
         entities:
-          - switch.christmas_tree
+          - entity: switch.christmas_tree
+            name: "Karácsonyfa"
           - input_select.christmas_tree
         show_header_toggle: false
       - type: vertical-stack
@@ -1379,32 +1490,40 @@ views:
           cards:
             - type: button
               entity: binary_sensor.motion_sensor_driveway_upper
+              name: "Bejáró felső"
         - type: horizontal-stack
           cards:
             - type: button
               entity: binary_sensor.motion_sensor_driveway_lower
+              name: "Bejáró alsó"
         - type: horizontal-stack
           cards:
             - type: button
               entity: binary_sensor.motion_sensor_garage
+              name: "Garázs"
             - type: gauge
               entity: sensor.motion_sensor_garage_average
+              name: "Garázs"
               min: 0.0
               max: 1.0
         - type: horizontal-stack
           cards:
             - type: button
               entity: binary_sensor.motion_sensor_garage2
+              name: "Garázs 2"
             - type: gauge
               entity: sensor.motion_sensor_garage2_average
+              name: "Garázs 2"
               min: 0.0
               max: 1.0
         - type: horizontal-stack
           cards:
             - type: button
               entity: binary_sensor.motion_sensor_well
+              name: "Kút"
             - type: gauge
               entity: sensor.motion_sensor_well_average
+              name: "Kút"
               min: 0.0
               max: 1.0
         title: Mozgásérzékelők
@@ -1427,21 +1546,29 @@ views:
           - sensor.inverter_inverter_state
       - type: entities
         entities:
-          - sensor.temperature_furnace_gas
-          - sensor.temperature_furnace_wood
-          - sensor.temperature_furnace_wood_in
-          - switch.heating_pump
-          - switch.heater
+          - entity: sensor.temperature_furnace_gas
+            name: "Gázkazán"
+          - entity: sensor.temperature_furnace_wood
+            name: "Fakazán"
+          - entity: sensor.temperature_furnace_wood_in
+            name: "Fakazán bemenet"
+          - entity: switch.heating_pump
+            name: "Keringető szivattyú"
+          - entity: switch.heater
+            name: "Fűtés"
           - sensor.heater_check2
           - alert.furnace_overheat
         title: Fűtés
         show_header_toggle: false
       - type: entities
         entities:
-          - sensor.temperature_hot_water
+          - entity: sensor.temperature_hot_water
+            name: "Melegvíz"
           - input_select.hot_water_pump
-          - switch.hot_water_pump
-          - sensor.temperature_dishwasher
+          - entity: switch.hot_water_pump
+            name: "Meleg víz keringető"
+          - entity: sensor.temperature_dishwasher
+            name: "Mosogatógép hőmérséklet"
           - alert.no_hot_water
         title: Meleg víz
         show_header_toggle: false
@@ -1452,13 +1579,16 @@ views:
         show_header_toggle: false
       - type: entities
         entities:
-          - switch.climate_living_room
+          - entity: switch.climate_living_room
+            name: "Klíma nappali főkapcsoló"
           - input_select.climate_living_room
           - sensor.power_climate_living_room
-          - switch.climate_bedroom
+          - entity: switch.climate_bedroom
+            name: "Klíma hálószoba főkapcsoló"
           - input_select.climate_bedroom
           - sensor.power_climate_bedroom
-          - switch.water_heater
+          - entity: switch.water_heater
+            name: "Vízmelegítő"
           - input_select.water_heater
           - sensor.power_water_heater
         show_header_toggle: false
@@ -1501,12 +1631,18 @@ views:
     cards:
       - type: entities
         entities:
-          - binary_sensor.network_available
-          - binary_sensor.desktop_available
-          - binary_sensor.internet_available
-          - binary_sensor.gateway_available
-          - binary_sensor.cups_available
-          - binary_sensor.tresorit_running
+          - entity: binary_sensor.network_available
+            name: "Network"
+          - entity: binary_sensor.desktop_available
+            name: "Desktop"
+          - entity: binary_sensor.internet_available
+            name: "Internet"
+          - entity: binary_sensor.gateway_available
+            name: "Gateway"
+          - entity: binary_sensor.cups_available
+            name: "Nyomtató"
+          - entity: binary_sensor.tresorit_running
+            name: "Tresorit"
         title: Hálózat
         state_color: true
         show_header_toggle: false
@@ -1519,6 +1655,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.living_room_temperature_available
+                name: "Living Room Temperature"
                 tap_action:
                   action: more-info
                 color: state
@@ -1535,6 +1672,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.bedroom_temperature_available
+                name: "Bedroom Temperature"
                 tap_action:
                   action: more-info
                 color: state
@@ -1551,6 +1689,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.dishwasher_sensor_available
+                name: "Dishwasher Sensor"
                 tap_action:
                   action: more-info
                 color: state
@@ -1567,6 +1706,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.christmas_tree_switcher_available
+                name: "Christmas Tree Switch"
                 tap_action:
                   action: more-info
                 color: state
@@ -1576,6 +1716,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.dining_room_window_available
+                name: "Dining Room Window Back"
                 tap_action:
                   action: more-info
                 color: state
@@ -1592,6 +1733,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.dining_room_window_2_available
+                name: "Dining Room Window Front"
                 tap_action:
                   action: more-info
                 color: state
@@ -1608,6 +1750,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.living_room_window_available
+                name: "Living Room Window"
                 tap_action:
                   action: more-info
                 color: state
@@ -1624,6 +1767,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.storage_window_1_available
+                name: "Storage 1"
                 tap_action:
                   action: more-info
                 color: state
@@ -1640,6 +1784,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.storage_window_2_available
+                name: "Storage 2"
                 tap_action:
                   action: more-info
                 color: state
@@ -1656,6 +1801,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.balcony_controller_available
+                name: "Balcony Controller"
                 tap_action:
                   action: more-info
                 color: state
@@ -1672,6 +1818,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.garage_controller_available
+                name: "Garage Controller"
                 tap_action:
                   action: more-info
                 color: state
@@ -1686,6 +1833,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.battery_charger_available
+                name: "Battery Charger"
                 tap_action:
                   action: more-info
                 color: state
@@ -1695,6 +1843,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.cellar_controller_available
+                name: "Cellar Controller"
                 tap_action:
                   action: more-info
                 color: state
@@ -1711,6 +1860,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.driveway_available
+                name: "Driveway"
                 tap_action:
                   action: more-info
                 color: state
@@ -1727,6 +1877,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.driveway2_available
+                name: "Driveway 2"
                 tap_action:
                   action: more-info
                 color: state
@@ -1743,6 +1894,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.gate_controller_available
+                name: "Gate Controller"
                 tap_action:
                   action: more-info
                 color: state
@@ -1759,6 +1911,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.gate_reflector_available
+                name: "Gate Reflector"
                 tap_action:
                   action: more-info
                 color: state
@@ -1775,6 +1928,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.furnace_temperature_available
+                name: "Furnace Temperature"
                 tap_action:
                   action: more-info
                 color: state
@@ -1791,6 +1945,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.attic_lower_available
+                name: "Attic Lower"
                 tap_action:
                   action: more-info
                 color: state
@@ -1807,6 +1962,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.main_controller_available
+                name: "Main Controller"
                 tap_action:
                   action: more-info
                 color: state
@@ -1823,6 +1979,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.main_controller2_available
+                name: "Main Controller 2"
                 tap_action:
                   action: more-info
                 color: state
@@ -1839,6 +1996,7 @@ views:
             badges:
               - type: entity
                 entity: binary_sensor.well_controller_available
+                name: "Well Controller"
                 tap_action:
                   action: more-info
                 color: state
@@ -1873,9 +2031,12 @@ views:
         show_header_toggle: false
       - type: entities
         entities:
-          - sensor.cpu_temperature
-          - sensor.free_space
-          - sensor.free_space_data
+          - entity: sensor.cpu_temperature
+            name: "CPU hőmérséklet"
+          - entity: sensor.free_space
+            name: "Szabad hely root"
+          - entity: sensor.free_space_data
+            name: "Szabad hely data"
           - alert.low_space
           - alert.low_space_data
         title: local_device

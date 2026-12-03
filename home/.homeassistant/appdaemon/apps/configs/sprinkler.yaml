@@ -11,7 +11,6 @@ sprinkler_run_time:
         - 4.0 * v.sensor.rain_decaying) * 0.8
     attributes:
         unit_of_measurement: min
-        friendly_name: "Locsolás idő"
         icon: mdi:timer
 
 
@@ -26,7 +25,6 @@ sprinkler_run_time_2:
         0.5 * v.sensor.maximum_temperature_last_day
     attributes:
         unit_of_measurement: min
-        friendly_name: "Locsolás idő 2"
         icon: mdi:timer
 
 

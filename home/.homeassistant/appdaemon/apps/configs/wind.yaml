@@ -55,5 +55,4 @@ wind_direction_average:
     aggregator: anglemean
     attributes:
         unit_of_measurement: "°"
-        friendly_name: "Szélirány"
 

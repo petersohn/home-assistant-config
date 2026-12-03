@@ -1,539 +1,368 @@
 sensor.yr_precipitation:
-  friendly_name: Precipitation
   icon: mdi:weather-rainy
 
 sensor.yr_temperature:
-  friendly_name: Temperature
   icon: mdi:thermometer
 
 sensor.yr_humidity:
-  friendly_name: Humidity
   icon: mdi:water-percent
 
 sensor.yr_wind_speed:
-  friendly_name: Wind Speed
   icon: mdi:weather-windy
 
-sensor.yr_wind_direction:
-  friendly_name: Wind Direction
-
 sensor.yr_cloudiness:
-  friendly_name: Cloudiness
   icon: mdi:weather-cloudy
 
 binary_sensor.network_available:
-  friendly_name: Network
   icon: mdi:network
 
 binary_sensor.internet_available:
-  friendly_name: Internet
   icon: mdi:wan
 
 binary_sensor.desktop_available:
-  friendly_name: Desktop
   icon: mdi:desktop-tower
 
-binary_sensor.gateway_available:
-  friendly_name: Gateway
-
-binary_sensor.cups_available:
-  friendly_name: Nyomtató
-
-binary_sensor.tresorit_running:
-  friendly_name: Tresorit
-
 binary_sensor.furnace_temperature_available:
-  friendly_name: Furnace Temperature
   device_class: plug
 
 binary_sensor.well_controller_available:
-  friendly_name: Well Controller
   device_class: plug
 
 binary_sensor.main_controller_available:
-  friendly_name: Main Controller
   device_class: plug
 
 binary_sensor.main_controller2_available:
-  friendly_name: Main Controller 2
   device_class: plug
 
 binary_sensor.driveway_available:
-  friendly_name: Driveway
   device_class: plug
 
 binary_sensor.driveway2_available:
-  friendly_name: Driveway 2
   device_class: plug
 
 binary_sensor.cellar_controller_available:
-  friendly_name: Cellar Controller
   device_class: plug
 
 binary_sensor.garage_controller_available:
-  friendly_name: Garage Controller
   device_class: plug
 
 binary_sensor.dishwasher_sensor_available:
-  friendly_name: Dishwasher Sensor
   device_class: plug
 
 binary_sensor.living_room_temperature_available:
-  friendly_name: Living Room Temperature
   device_class: plug
 
 binary_sensor.bedroom_temperature_available:
-  friendly_name: Bedroom Temperature
   device_class: plug
 
 binary_sensor.gate_reflector_available:
-  friendly_name: Gate Reflector
   device_class: plug
 
 binary_sensor.gate_controller_available:
-  friendly_name: Gate Controller
   device_class: plug
 
 binary_sensor.attic_lower_available:
-  friendly_name: Attic Lower
   device_class: plug
 
 binary_sensor.dining_room_window_available:
-  friendly_name: Dining Room Window Back
   device_class: plug
 
 binary_sensor.dining_room_window_2_available:
-  friendly_name: Dining Room Window Front
   device_class: plug
 
 binary_sensor.storage_window_1_available:
-  friendly_name: Storage 1
   device_class: plug
 
 binary_sensor.storage_window_2_available:
-  friendly_name: Storage 2
   device_class: plug
 
 binary_sensor.living_room_window_available:
-  friendly_name: Living Room Window
   device_class: plug
 
 binary_sensor.balcony_controller_available:
-  friendly_name: Balcony Controller
   device_class: plug
 
 binary_sensor.climate_living_room_available:
-  friendly_name: Climete Living Room
   device_class: plug
 
 binary_sensor.christmas_tree_switcher_available:
-  friendly_name: Christmas Tree Switch
   device_class: plug
 
 binary_sensor.battery_charger_available:
-  friendly_name: Battery Charger
   device_class: plug
 
 sensor.temperature_outside:
-  friendly_name: "Kinti hőmérséklet"
   device_class: temperature
 
 sensor.humidity_outside:
-  friendly_name: "Kinti páratartalom"
   device_class: humidity
 
 sensor.temperature_outside2:
-  friendly_name: "Kinti hőmérséklet 2"
   device_class: temperature
 
 sensor.humidity_outside2:
-  friendly_name: "Kinti páratartalom 2"
   device_class: humidity
 
 sensor.temperature_living_room_lower:
-  friendly_name: "Nappali hőmérséklet lent"
   device_class: temperature
 
 sensor.humidity_living_room_lower:
-  friendly_name: "Nappali páratartalom lent"
   device_class: humidity
 
 sensor.temperature_living_room_upper:
-  friendly_name: "Nappali hőmérséklet fent"
   device_class: temperature
 
 sensor.humidity_living_room_upper:
-  friendly_name: "Nappali páratartalom fent"
   device_class: humidity
 
 sensor.temperature_bedroom_lower:
-  friendly_name: "Hálószoba hőmérséklet lent"
   device_class: temperature
 
 sensor.humidity_bedroom_lower:
-  friendly_name: "Hálószoba páratartalom lent"
   device_class: humidity
 
 sensor.temperature_bedroom_upper:
-  friendly_name: "Hálószoba hőmérséklet fent"
   device_class: temperature
 
 sensor.humidity_bedroom_upper:
-  friendly_name: "Hálószoba páratartalom fent"
   device_class: humidity
 
 sensor.temperature_kitchen:
-  friendly_name: "Konyha hőmérséklet"
   device_class: temperature
 
 sensor.humidity_kitchen:
-  friendly_name: "Konyha páratartalom"
   device_class: humidity
 
 sensor.temperature_furnace_room:
-  friendly_name: "Kazánház hőmérséklet"
   device_class: temperature
 
 sensor.humidity_furnace_room:
-  friendly_name: "Kazánház páratartalom"
   device_class: humidity
 
 sensor.temperature_cellar:
-  friendly_name: "Pince hőmérséklet"
   device_class: temperature
 
 sensor.humidity_cellar:
-  friendly_name: "Pince páratartalom"
   device_class: humidity
 
 sensor.temperature_attic:
-  friendly_name: "Padlás hőmérséklet"
   device_class: temperature
 
 sensor.humidity_attic:
-  friendly_name: "Padlás páratartalom"
   device_class: humidity
 
 sensor.temperature_furnace_gas:
-  friendly_name: "Gázkazán"
   device_class: temperature
   icon: mdi:thermometer-water
 
 sensor.temperature_furnace_wood:
-  friendly_name: "Fakazán"
   device_class: temperature
   icon: mdi:thermometer-water
 
 sensor.temperature_furnace_wood_in:
-  friendly_name: "Fakazán bemenet"
   device_class: temperature
   icon: mdi:thermometer-water
 
 sensor.temperature_hot_water:
-  friendly_name: "Melegvíz"
   device_class: temperature
   icon: mdi:thermometer-water
 
 sensor.temperature_dishwasher:
-  friendly_name: "Mosogatógép hőmérséklet"
   device_class: temperature
 
 sensor.water_usage_dishwasher:
-  friendly_name: "Mosogatógép vízhasználat"
   icon: mdi:water
 
 sensor.water_usage:
-  friendly_name: "Vízhasználat"
   icon: mdi:water
 
-sensor.wind_direction:
-  friendly_name: "Szélirány"
-
 sensor.wind_strength:
-  friendly_name: "Szélsebesség"
   icon: mdi:weather-windy
 
 sensor.rain:
-  friendly_name: "Eső"
   icon: mdi:weather-rainy
 
 sensor.cpu_temperature:
-  friendly_name: "CPU hőmérséklet"
   icon: mdi:thermometer
 
 sensor.free_space:
-  friendly_name: "Szabad hely root"
   icon: mdi:harddisk
 
 sensor.free_space_data:
-  friendly_name: "Szabad hely data"
   icon: mdi:harddisk
 
 switch.heating_pump:
-  friendly_name: "Keringető szivattyú"
   icon: mdi:engine
 
 switch.hot_water_pump:
-  friendly_name: "Meleg víz keringető"
   icon: mdi:shower-head
 
 switch.well:
-  friendly_name: "Kút"
   icon: mdi:water-pump
 
 switch.auto_sprinkler1:
-  friendly_name: "Auto locsoló 1"
   icon: mdi:sprinkler
 
 switch.auto_sprinkler2:
-  friendly_name: "Auto locsoló 2"
   icon: mdi:sprinkler
 
 switch.auto_sprinkler3:
-  friendly_name: "Auto locsoló 3"
   icon: mdi:sprinkler
 
 switch.auto_sprinkler4:
-  friendly_name: "Auto locsoló 4"
   icon: mdi:sprinkler
 
 switch.auto_sprinkler_cellar:
-  friendly_name: "Auto locsoló pince"
   icon: mdi:sprinkler
 
 switch.balcony_sprinkler:
-  friendly_name: "Terasz locsoló"
   icon: mdi:sprinkler
 
 switch.light_driveway:
-  friendly_name: "Bejáró"
   icon: mdi:post-lamp
 
 switch.light_well:
-  friendly_name: "Kút"
   icon: mdi:light-flood-down
 
 switch.light_attic_upstairs:
-  friendly_name: "Padlás fent"
   icon: mdi:lightbulb
 
 switch.light_attic_downstairs:
-  friendly_name: "Padlás lent"
   icon: mdi:lightbulb
 
 switch.light_garage:
-  friendly_name: "Garázs"
   icon: mdi:lightbulb
 
 switch.light_christmas_front:
-  friendly_name: "Karácsonyi világítás eresz alatt"
   icon: mdi:string-lights
 
 switch.light_christmas_tree:
-  friendly_name: "Karácsonyi világítás fenyőfa"
   icon: mdi:string-lights
 
 switch.light_christmas_balcony:
-  friendly_name: "Karácsonyi világítás terasz"
   icon: mdi:string-lights
 
 switch.light_gate_reflector:
-  friendly_name: "Kapu reflektor"
   icon: mdi:light-flood-down
 
 switch.light_outside_0:
-  friendly_name: "Körvilágítás 0"
   icon: mdi:coach-lamp
 
 switch.light_outside_1:
-  friendly_name: "Körvilágítás 1"
   icon: mdi:coach-lamp
 
 switch.light_outside_2:
-  friendly_name: "Körvilágítás 2"
   icon: mdi:coach-lamp
 
 switch.light_outside_3:
-  friendly_name: "Körvilágítás 3"
   icon: mdi:coach-lamp
 
 switch.light_outside_4:
-  friendly_name: "Körvilágítás 4"
   icon: mdi:coach-lamp
 
 switch.light_outside_5:
-  friendly_name: "Körvilágítás 5"
   icon: mdi:coach-lamp
 
 switch.light_outside_6:
-  friendly_name: "Körvilágítás 6"
   icon: mdi:coach-lamp
 
-group.temperature:
-  friendly_name: "Hőmérséklet"
-
-group.machinery:
-  friendly_name: "Gépészet"
-
 binary_sensor.motion_sensor_driveway_uppest:
-  friendly_name: "Bejáró legfelső"
   device_class: motion
 
 binary_sensor.motion_sensor_driveway_upper:
-  friendly_name: "Bejáró felső"
   device_class: motion
 
 binary_sensor.motion_sensor_driveway_lower:
-  friendly_name: "Bejáró alsó"
   device_class: motion
 
 binary_sensor.motion_sensor_garage:
-  friendly_name: "Garázs"
   device_class: motion
 
 binary_sensor.motion_sensor_garage2:
-  friendly_name: "Garázs 2"
   device_class: motion
 
 binary_sensor.motion_sensor_well:
-  friendly_name: "Kút"
   device_class: motion
 
 binary_sensor.door_attic_hatch:
-  friendly_name: "Padlás feljáró"
   device_class: door
 
 binary_sensor.door_furnace_room:
-  friendly_name: "Kazánház ajtó"
   device_class: door
 
 binary_sensor.door_main_entrance:
-  friendly_name: "Bejárati ajtó"
   device_class: door
 
 binary_sensor.door_storage:
-  friendly_name: "Kamra ajtó"
   device_class: door
 
 binary_sensor.door_cellar:
-  friendly_name: "Pince ajtó"
   device_class: door
 
 binary_sensor.window_entrance:
-  friendly_name: "Ablak étkező hátsó"
   device_class: window
 
 binary_sensor.window_dining_room_2:
-  friendly_name: "Ablak étkező első"
   device_class: window
 
 binary_sensor.window_storage_1:
-  friendly_name: "Ablak kamra 1"
   device_class: window
 
 binary_sensor.window_storage_2:
-  friendly_name: "Ablak kamra 2"
   device_class: window
 
 binary_sensor.window_bedroom:
-  friendly_name: "Ablak hálószoba"
   device_class: window
 
 binary_sensor.window_living_room:
-  friendly_name: "Ablak nappali"
   device_class: window
 
 sensor.light_shadow:
-  friendly_name: "Fény árnyékban"
   icon: mdi:weather-sunset
 
 sensor.light_sunlight:
-  friendly_name: "Fény napfény"
   icon: mdi:weather-sunny
 
 switch.heater:
-  friendly_name: "Fűtés"
   icon: mdi:radiator
 
 binary_sensor.availability_alert:
   icon: mdi:flash-alert
 
-cover.dining_room:
-  friendly_name: Étkező hátsó
-
-cover.dining_room_2:
-  friendly_name: Étkező első
-
-cover.storage_1:
-  friendly_name: Kamra 1
-
-cover.storage_2:
-  friendly_name: Kamra 2
-
-cover.living_room:
-  friendly_name: Nappali
-
-cover.gate:
-  friendly_name: Kapu
-
 sensor.pm1_outside:
-  friendly_name: "PM1 kint"
   device_class: pm1
 
 sensor.pm2_5_outside:
-  friendly_name: "PM2.5 kint"
   icon: mdi:smog
 
 sensor.pm10_outside:
-  friendly_name: "PM10 kint"
   device_class: pm10
 
 switch.desktop_player:
-  friendly_name: Zene lejátszás
   icon: mdi:play-circle
 
 switch.laptop_player:
-  friendly_name: Zene lejátszás laptop
   icon: mdi:play-circle-outline
 
 climate.daikin_living_room:
-  friendly_name: Klíma nappali
   icon: mdi:heat-pump
 
 climate.daikin_bedroom:
-  friendly_name: Klíma hálószoba
   icon: mdi:heat-pump
 
-sensor.daikin_bedroom_inside_temperature:
-  friendly_name: "Hálószoba hőmérséklet 2"
-
-sensor.daikin_bedroom_outside_temperature:
-  friendly_name: "Kinti hőmérséklet ház mögött"
-
-sensor.daikin_living_room_inside_temperature:
-  friendly_name: "Nappali hőmérséklet 2"
-
-sensor.daikin_living_room_outside_temperature:
-  friendly_name: "Kinti hőmérséklet ház előtt"
-
 switch.climate_living_room:
-  friendly_name: Klíma nappali főkapcsoló
   icon: mdi:heat-pump
 
 switch.climate_bedroom:
-  friendly_name: Klíma hálószoba főkapcsoló
   icon: mdi:heat-pump
 
 switch.water_heater:
-  friendly_name: Vízmelegítő
   icon: mdi:water-boiler
 
 climate.heater:
   icon: mdi:radiator
-  friendly_name: Gázfűtés
 
 switch.christmas_tree:
-  friendly_name: "Karácsonyfa"
   icon: mdi:pine-tree
 
 sensor.inverter_device_status:
