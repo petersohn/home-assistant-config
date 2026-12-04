@@ -105,7 +105,7 @@ command_line:
       icon: mdi:cloud-sync
       device_class: connectivity
   - binary_sensor:
-      command: curl --fail https://home.kangirigungi.com >/dev/null && echo ON || echo OFF
+      command: !secret gateway_check_command
       name: gateway_available
       icon: mdi:server-network
       device_class: connectivity
@@ -118,6 +118,9 @@ command_line:
   - notify:
       name: restart_docker
       command: !secret restart_docker_command
+  - notify:
+      name: restart_appdaemon
+      command: !secret restart_appdaemon_command
 
 sensor:
   - platform: time_date

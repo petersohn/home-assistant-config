@@ -155,48 +155,48 @@ window_alerts_sleep:
         - binary_sensor.door_cellar
 
 
-tracker_changes:
-    class: ChangeTracker
-    module: history
-    entity: person.peti
-    dependencies: locker
-
-
-tracker_last_updated:
-    module: expression
-    class: Expression
-    dependencies:
-        - locker
-        - tracker_changes
-    expr: >
-        int((now() - u.tracker_changes).total_seconds()) // 60
-    target: sensor.tracker_last_updated
-    attributes:
-        unit_of_measurement: min
-        icon: mdi:crosshairs-question
-
-
-tracker_last_changed:
-    module: expression
-    class: Expression
-    dependencies:
-        - locker
-        - tracker_changes
-    expr: >
-        int((now() - c.tracker_changes).total_seconds()) // 60
-    target: sensor.tracker_last_changed
-    attributes:
-        unit_of_measurement: min
-
-
-tracker_not_updated:
-    module: expression
-    class: Expression
-    dependencies:
-        - locker
-        - tracker_last_updated
-    expr: v.sensor.tracker_last_updated >= 180
-    target: binary_sensor.tracker_not_updated
+#tracker_changes:
+#    class: ChangeTracker
+#    module: history
+#    entity: person.peti
+#    dependencies: locker
+#
+#
+#tracker_last_updated:
+#    module: expression
+#    class: Expression
+#    dependencies:
+#        - locker
+#        - tracker_changes
+#    expr: >
+#        int((now() - u.tracker_changes).total_seconds()) // 60
+#    target: sensor.tracker_last_updated
+#    attributes:
+#        unit_of_measurement: min
+#        icon: mdi:crosshairs-question
+#
+#
+#tracker_last_changed:
+#    module: expression
+#    class: Expression
+#    dependencies:
+#        - locker
+#        - tracker_changes
+#    expr: >
+#        int((now() - c.tracker_changes).total_seconds()) // 60
+#    target: sensor.tracker_last_changed
+#    attributes:
+#        unit_of_measurement: min
+#
+#
+#tracker_not_updated:
+#    module: expression
+#    class: Expression
+#    dependencies:
+#        - locker
+#        - tracker_last_updated
+#    expr: v.sensor.tracker_last_updated >= 180
+#    target: binary_sensor.tracker_not_updated
 
 
 freeze_alerts:

@@ -1643,6 +1643,15 @@ views:
             name: "Nyomtató"
           - entity: binary_sensor.tresorit_running
             name: "Tresorit"
+          - type: button
+            name: Restart Docker
+            icon: mdi:restart
+            action_name: Restart
+            tap_action:
+              action: call-service
+              service: notify.restart_docker
+              service_data:
+                message: a
         title: Hálózat
         state_color: true
         show_header_toggle: false
@@ -2060,7 +2069,7 @@ views:
       - type: entities
         entities:
           - input_select.presence_mode
-          - sensor.tracker_last_updated
+          #- sensor.tracker_last_updated
           - person.peti
           - sensor.pixel_10_pro_battery_level
           - sensor.pixel_10_pro_wi_fi_connection
@@ -2068,15 +2077,6 @@ views:
         entities:
           - sensor.date
           - sensor.time
-      - type: button
-        name: Restart Docker
-        icon: mdi:restart
-        action_name: Restart
-        tap_action:
-          action: call-service
-          service: notify.restart_docker
-          service_data:
-            message: a
     icon: 'mdi:wrench'
 
   - title: AppDaemon
@@ -2093,6 +2093,15 @@ views:
           - sensor.active_threads
           - binary_sensor.has_inactive_app
           - alert.appdaemon_apps_down
+          - type: button
+            name: Restart AppDaemon
+            icon: mdi:restart
+            action_name: Restart
+            tap_action:
+              action: call-service
+              service: notify.restart_appdaemon
+              service_data:
+                message: a
         title: AppDaemon
         show_header_toggle: false
       - type: entities
@@ -2110,10 +2119,10 @@ views:
           - app.availability_alerts_critical
           - app.camera_detection_alert
           - app.freeze_alerts
-          - app.tracker_changes
-          - app.tracker_last_changed
-          - app.tracker_last_updated
-          - app.tracker_not_updated
+          #- app.tracker_changes
+          #- app.tracker_last_changed
+          #- app.tracker_last_updated
+          #- app.tracker_not_updated
           - app.window_alerts
           - app.window_alerts_sleep
         title: alerts
